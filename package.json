@@ -1,0 +1,40 @@
+{
+  "name": "public-record-verifier",
+  "version": "0.1.0",
+  "description": "Checks a consultation's public record offline: its chain, signatures and timestamps",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "bin": {
+    "verify-record": "dist/cli.js",
+    "download-record": "dist/download.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "SPEC.md",
+    "npm-shrinkwrap.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "asn1js": "3.1.0",
+    "pkijs": "3.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.2",
+    "fast-check": "4.10.2",
+    "typescript": "6.0.3",
+    "vitest": "5.0.1"
+  }
+}

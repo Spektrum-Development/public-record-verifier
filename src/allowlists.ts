@@ -1,0 +1,95 @@
+import type { Allowlist } from './commit.js';
+
+/**
+ * The plain-field allowlist of every item type, as SPEC.md section 6.2 fixes
+ * it for this specification version; test/allowlists.test.ts checks the two
+ * agree. A field not named here is committed.
+ */
+export const ALLOWLISTS: Readonly<Record<string, Allowlist>> = {
+  'decidim.proposal': {
+    componentId: 'as-is',
+    publishedAt: 'timestamp',
+    answeredAt: 'timestamp',
+    withdrawnAt: 'timestamp',
+    versionsCount: 'integer',
+    state: 'as-is',
+    withdrawn: 'as-is',
+    fingerprint: 'as-is',
+  },
+  'decidim.comment': {
+    commentableType: 'as-is',
+    commentableId: 'as-is',
+    parentId: 'as-is',
+    depth: 'integer',
+    createdAt: 'timestamp',
+    alignment: 'integer',
+  },
+  'decidim.meeting': {
+    componentId: 'as-is',
+    reference: 'as-is',
+    publishedAt: 'timestamp',
+    startTime: 'timestamp',
+    endTime: 'timestamp',
+    closedAt: 'timestamp',
+    withdrawnAt: 'timestamp',
+    closed: 'as-is',
+    withdrawn: 'as-is',
+    privateMeeting: 'as-is',
+    transparent: 'as-is',
+    typeOfMeeting: 'as-is',
+  },
+  'mediawiki.revision': {
+    pageId: 'integer',
+    revid: 'integer',
+    parentId: 'integer',
+    timestamp: 'timestamp',
+    sha1: 'as-is',
+    length: 'integer',
+  },
+  'mediawiki.file': {
+    pageId: 'integer',
+    timestamp: 'timestamp',
+    sha1: 'as-is',
+    size: 'integer',
+    mime: 'as-is',
+    revid: 'integer',
+  },
+  'dspace.item': {
+    uuid: 'as-is',
+    handle: 'as-is',
+    lastModified: 'timestamp',
+    accessioned: 'timestamp',
+    inArchive: 'as-is',
+    withdrawn: 'as-is',
+    discoverable: 'as-is',
+    versionNumber: 'integer',
+  },
+  'dspace.bitstream': {
+    uuid: 'as-is',
+    itemUuid: 'as-is',
+    bundleName: 'as-is',
+    sequenceId: 'integer',
+    sizeBytes: 'integer',
+    md5: 'as-is',
+    sha256: 'as-is',
+  },
+  'chatwoot.message': {
+    conversationId: 'integer',
+    inboxId: 'integer',
+    messageType: 'as-is',
+    createdAt: 'timestamp',
+    private: 'as-is',
+  },
+  'odk.submission': {
+    projectId: 'integer',
+    formId: 'as-is',
+    formVersion: 'as-is',
+    submittedAt: 'timestamp',
+    updatedAt: 'timestamp',
+    edits: 'integer',
+    reviewState: 'as-is',
+    attachmentsExpected: 'integer',
+    attachmentsPresent: 'integer',
+    attachments: 'digests',
+  },
+};
